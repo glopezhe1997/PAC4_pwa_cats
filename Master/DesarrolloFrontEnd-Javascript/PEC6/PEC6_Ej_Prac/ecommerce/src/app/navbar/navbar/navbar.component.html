@@ -1,0 +1,7 @@
+<nav>
+    <ul>
+        <li *ngFor="let link of links; let i=index" 
+            (click)="selectedOptionByUser(link)">{{link}}
+        </li>
+    </ul>
+</nav>

@@ -1,0 +1,65 @@
+<h2>Create Article with template form</h2>
+
+<div class="form-group">
+  <form (ngSubmit)="onSubmit(articleForm)" #articleForm="ngForm">
+    <div ngModelGroup="article">
+        <div class="article-name">
+            <label>Article Name</label>
+            <input type="text"
+                    placeholder="Artcile Name"
+                    name="articleName"
+                    #articleName="ngModel"
+                    ngModel
+                    required>
+                    <div class="message-error" *ngIf="(articleName.touched || articleForm.submitted) && articleName.errors?.required">
+                        Guitar Name is required
+                    </div>
+        </div>
+        <div class="article-price">
+            <label>Article Price</label>
+            <input type="number"
+                    placeholder="Artcile Price"
+                    name="articlePrice"
+                    #articlePrice="ngModel"
+                    required
+                    ngModel 
+                    required
+                    min="0" step="0.01">
+                    <div class="message-error" *ngIf="(articlePrice.touched || articleForm.submitted) && articlePrice.errors?.required">
+                        Guitar Price is required
+                    </div>
+                    <div class="message-error" *ngIf="(articlePrice.touched || articleForm.submitted) && (articlePrice.invalid)">
+                        Guitar Price must be a positive number
+                    </div>
+        </div>
+        <div class="article-url-image">
+            <label>Article Url Image</label>
+            <input type="text"
+                    placeholder="Artcile Url Image"
+                    name="articleUrlImage"
+                    #articleUrlImage="ngModel"
+                    required
+                    pattern="https?:\/\/[a-zA-Z0-9.-]+\/[^\s]+\.((jpg)|(jpeg)|(png)|(gif))"
+                    ngModel>
+                    <div class="message-error" *ngIf="(articleUrlImage.touched || articleForm.submitted) && articleUrlImage.errors?.required">
+                        Guitar Image URL is required
+                    </div>
+                    <div class="message-error" *ngIf="articleUrlImage.errors?.pattern">
+                        Guitar Image URL is does not seem to be a valid URL
+                    </div>
+        </div>
+        <div class="article-isOnSale">
+            <label class="isOnSaleLabel">On Sale</label>
+
+            <input type="checkbox"
+            class="isOnSaleInput"
+                    placeholder="Artcile isOnSale"
+                    name="articleisOnSale"
+                    #articleisOnSale="ngModel"
+                    ngModel>
+        </div>
+    </div>
+    <button type="submit">SUBMIT</button>
+  </form>
+</div>
+

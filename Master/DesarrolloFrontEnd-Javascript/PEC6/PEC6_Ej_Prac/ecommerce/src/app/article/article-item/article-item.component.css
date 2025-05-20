@@ -1,0 +1,27 @@
+.on-sale {
+    border: 2px solid rgb(0, 6, 128);
+    background-color: #eaffea;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.image {
+    height: 300px;
+}
+
+.decrement:disabled {
+    display: none;
+}
+
+.stock {
+    color: green;
+  }
+  
+  .no-stock {
+    color: gray;
+  }

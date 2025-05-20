@@ -1,0 +1,4 @@
+<div class="todoDiv">
+    <button class="deleteTodo">x</button>
+<p [ngClass] = "{'completed': todo.completed}" (click) = "toggleCompleted()">{{todo.text}}</p>
+</div>

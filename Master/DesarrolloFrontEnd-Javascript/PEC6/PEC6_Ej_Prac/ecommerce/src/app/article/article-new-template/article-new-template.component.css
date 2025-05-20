@@ -1,0 +1,61 @@
+form{
+  width: 40%;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+label{
+  display: block;
+}
+
+.isOnSaleLabel{
+  display: inline-flex    ;
+}
+
+.message-error {
+  color: red;
+}
+
+.article-name .ng-valid,
+.article-price .ng-valid,
+.article-url-image .ng-valid {
+border:3px solid green;
+}
+
+input {
+  margin: 5px 0 10px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid gray;
+  border-radius: 5px;
+  text-align: left;
+  background-color: rgb(230, 230, 230);
+}
+
+.isOnSaleInput {
+  width: auto;
+  margin-left: 5px;
+}
+
+button{
+  margin: 0 auto;
+  width: 20%;
+  padding: 8px;
+  background-color: rgb(39, 126, 28);
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  color: white;
+}
+
+button:hover {
+  background-color: rgb(22, 168, 3);
+}
+h2 {
+  text-align: center;
+}
+
+input.ng-invalid.ng-touched {
+  border: 2px solid red;
+}

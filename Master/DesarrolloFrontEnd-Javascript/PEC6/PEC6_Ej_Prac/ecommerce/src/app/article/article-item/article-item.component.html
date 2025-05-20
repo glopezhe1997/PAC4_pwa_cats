@@ -1,0 +1,11 @@
+<div [class.on-sale]="article.isOnSale">
+    <img class="image" [src]="article.imageUrl">
+    <h1>{{article.name}}</h1>
+    <p>Precio: <span [ngClass]="{ 'stock': article.isOnSale, 'no-stock': !article.isOnSale }">${{ article.price }}</span></p>
+    <div *ngIf="article.isOnSale">
+    <button class="decrement" [disabled]="article.quantityInCart === 0" (click)="decreaseQuantityInCart()">-</button>
+    <span>{{article.quantityInCart}}</span>
+    <button (click)="increaseQuantityInCart()">+</button>
+    </div>
+    </div>
+    

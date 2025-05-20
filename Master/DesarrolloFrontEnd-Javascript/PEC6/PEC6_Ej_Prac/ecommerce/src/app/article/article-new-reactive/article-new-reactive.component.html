@@ -1,0 +1,58 @@
+<h2>Create Article with reactive form</h2>
+
+<form [formGroup]="articleForm" (submit)="onSubmit(articleForm)">
+    <div class="article-name">
+        <label>Article Name</label>
+        <input type="text"
+                placeholder="Artcile Name"
+                formControlName="name"
+                required>
+                <div class="message-error" *ngIf="(name.touched || submitted) && name?.errors?.['required']">
+                    Guitar Name is required
+                </div>
+                <div class="message-error" *ngIf="(name.touched || submitted) && name?.errors?.['forbiddenName']">
+                    Guitar Name value is not allowed
+                </div>
+    </div>
+
+    <div class="article-price">
+        <label>Article Price</label>
+        <input type="number"
+                placeholder="Artcile Price"
+                formControlName="price"
+
+                required>
+                <div class="message-error" *ngIf="(price.touched || submitted) && price?.errors?.['required']">
+                    Guitar Price is required
+                </div>
+                <div class="message-error" *ngIf="(price.touched || submitted) && price?.invalid">
+                    Guitar Price must be a positive number
+                </div>
+    </div>
+
+    <div class="article-url-image">
+        <label>Article Url Image</label>
+        <input type="text"
+                placeholder="Artcile Url Image"
+                formControlName="urlImage"
+                required>
+                <div class="message-error" *ngIf="(urlImage.touched || submitted) && urlImage?.errors?.['required']">
+                    Guitar Image URL is required
+                </div>
+                <div class="message-error" *ngIf="(urlImage.touched || submitted) && urlImage?.errors?.['pattern']">
+                    Guitar Image URL is does not seem to be a valid URL
+                </div>
+    </div>
+
+    <div class="article-isOnSale">
+        <label class="isOnSaleLabel">On Sale</label>
+
+        <input type="checkbox"
+               placeholder="Artcile isOnSale"
+               formControlName="isOnSale"
+               class="isOnSaleInput">
+    </div>
+    <button type="submit">SUBMIT</button>
+
+</form>
+
