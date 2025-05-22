@@ -46,6 +46,16 @@ export class ArticleServiceService {
     return ObservableOf(this.articles);
   }
 
+  // Crear artículo
+  create(article: Article): Observable<any>{
+    const articleValidation = this.articles.some(a => a.id === article.id);
+    let articles = this.articles;
+    if(!articleValidation) {
+      this.articles.push(article);
+    }
+    return of({ msg: 'Artículo creado correctamente', article });
+  }
+
   //Quantity Change
   quantityChange(articleID: number, changeInQuantity: number): Observable<Article>{
     const article = this.articles.find(a => a.id === articleID);
