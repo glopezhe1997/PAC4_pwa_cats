@@ -4,6 +4,7 @@ import { ArticleQuantityChange } from '../../interface/article-quantity-change';
 import { ArticleServiceService } from '../../services/article-service.service';
 import { NavbarComponent } from '../../navbar/navbar/navbar.component';
 import { Observable } from 'rxjs';
+import { error } from 'node:console';
 
 @Component({
   selector: 'app-article-list',
@@ -49,7 +50,9 @@ import { Observable } from 'rxjs';
     }
 
     handleQuantity({article, quantity}: ArticleQuantityChange) {
-      this.articleService.quantityChange(article.id, quantity);
+      this.articleService.quantityChange(article.id, quantity).subscribe({
+        error: err => console.log(err.message)
+      });
     }
   }
   

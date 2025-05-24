@@ -9,7 +9,6 @@ import { ArticleListComponent } from './article/article-list/article-list.compon
 import { NavbarComponent } from './navbar/navbar/navbar.component';
 import { ArticleNewTemplateComponent } from './article/article-new-template/article-new-template.component';
 import { ArticleNewReactiveComponent } from './article/article-new-reactive/article-new-reactive.component';
-import { ArticleServiceService } from './services/article-service.service';
 import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
@@ -29,8 +28,7 @@ import { HttpClientModule } from '@angular/common/http';
     HttpClientModule  
   ],
   providers: [
-    provideClientHydration(),
-    ArticleServiceService
+    provideClientHydration()
   ],
   bootstrap: [AppComponent]
 })

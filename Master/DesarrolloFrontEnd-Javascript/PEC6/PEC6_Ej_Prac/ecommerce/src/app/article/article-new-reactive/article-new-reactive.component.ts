@@ -54,12 +54,14 @@ export class ArticleNewReactiveComponent {
     this.articleService.create(newArticle).subscribe({
       next: (res: any) => {
         this.message = res.msg;
+        // console.log(this.message);
         this.articleForm.reset();
         this.submitted = false;
       },
       error: err => {
-        this.message = 'Error: ' + err.message;
-      }
+        this.message = 'Error: ' + err.message
+      },
+      complete: () => console.log("completed")
     });
     }else{
     console.log("Data is not sumitted properly");
