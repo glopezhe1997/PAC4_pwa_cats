@@ -42,16 +42,16 @@ export class ArticleNewReactiveComponent {
     console.log("Data is sumitted properly");
     const formValue = this.articleForm.value;
 
-    const newArticle: Article = {
-      id: Date.now(), // puedes cambiar esto si usas otra forma de ID
+    const newArticle = {
+      // id: Date.now(), // puedes cambiar esto si usas otra forma de ID
       name: formValue.name!,
       imageUrl: formValue.urlImage!,
       price: Number(formValue.price),
       isOnSale: !!formValue.isOnSale,
-      quantityInCart: 1
+      // quantityInCart: 1
     };
 
-    this.articleService.create(newArticle).subscribe({
+    this.articleService.create(newArticle as Article).subscribe({
       next: (res: any) => {
         this.message = res.msg;
         // console.log(this.message);

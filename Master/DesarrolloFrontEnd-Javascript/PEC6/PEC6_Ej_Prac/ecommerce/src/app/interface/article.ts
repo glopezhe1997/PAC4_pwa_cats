@@ -4,5 +4,5 @@ export class Article {
     imageUrl: string;
     price: number;
     isOnSale: boolean;
-    quantityInCart: number;
+    quantityInCart: number | null;
 }
