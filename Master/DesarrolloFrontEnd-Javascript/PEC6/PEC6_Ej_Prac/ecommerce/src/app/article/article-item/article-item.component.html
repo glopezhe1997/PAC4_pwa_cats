@@ -4,9 +4,9 @@
     <p>Precio: <span [ngClass]="{ 'stock': article.isOnSale, 'no-stock': !article.isOnSale }">{{ article.price | currency: 'EUR':'symbol' }}</span>
     </p>
     <div *ngIf="article.isOnSale">
-    <button class="decrement" [disabled]="article.quantityInCart === 0" (click)="decreaseQuantityInCart()">-</button>
-    <span>{{article.quantityInCart}}</span>
-    <button (click)="increaseQuantityInCart()">+</button>
+        <button class="decrement" [disabled]="article.quantityInCart === 0" (click)="decreaseQuantityInCart()">-</button>
+        <span>{{article.quantityInCart}}</span>
+        <button (click)="increaseQuantityInCart()">+</button>
     </div>
-    </div>
+</div>
     
