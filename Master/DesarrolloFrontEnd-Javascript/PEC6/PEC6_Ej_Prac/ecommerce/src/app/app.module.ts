@@ -10,6 +10,7 @@ import { NavbarComponent } from './navbar/navbar/navbar.component';
 import { ArticleNewTemplateComponent } from './article/article-new-template/article-new-template.component';
 import { ArticleNewReactiveComponent } from './article/article-new-reactive/article-new-reactive.component';
 import { HttpClientModule } from '@angular/common/http';
+import { DefaultImageUrlPipe } from './default-image-url.pipe';
 
 @NgModule({
   declarations: [
@@ -18,7 +19,8 @@ import { HttpClientModule } from '@angular/common/http';
     ArticleListComponent,
     NavbarComponent,
     ArticleNewTemplateComponent,
-    ArticleNewReactiveComponent
+    ArticleNewReactiveComponent,
+    DefaultImageUrlPipe
   ],
   imports: [
     BrowserModule,
