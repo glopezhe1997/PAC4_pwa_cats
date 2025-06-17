@@ -1,3 +1,9 @@
 <article>
-    <h2>{{ product.name }}</h2>
+    <h2>{{ product.name}}</h2>
+    <img [src]="product.img_url"/>
+    <div>
+        <span>{{ product.subcategory_name }}</span>
+        <span>{{ product.brand_name }}</span>
+        <span>{{ product.price }}</span>
+    </div>
 </article>
