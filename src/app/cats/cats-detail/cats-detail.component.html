@@ -1,0 +1,72 @@
+@if (cat()) {
+  <div class="detail-container">
+    <div class="header">
+      <h1 class="cat-name">
+        @if (cat()!.breeds?.length) {
+          {{ cat()!.breeds![0].name }}
+        } @else {
+          Cat {{ cat()!.id }}
+        }
+      </h1>
+      <button mat-icon-button (click)="goBack()" aria-label="Volver">
+        <mat-icon style="color: red;">arrow_back</mat-icon>
+      </button>
+    </div>
+
+    <div class="image-container">
+      <img [src]="cat()!.url" [alt]="cat()!.id" class="cat-image">
+    </div>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" (click)="toggleDetails()">
+        {{ showDetails() ? 'Hide Details' : 'Show All Details' }}
+      </button>
+    </div>
+
+    @if (showDetails()) {
+      <div class="details-section">
+        <mat-accordion>
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Basic Information
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="detail-content">
+              <p><strong>ID:</strong> {{ cat()!.id }}</p>
+              <p><strong>Width:</strong> {{ cat()!.width }}px</p>
+              <p><strong>Height:</strong> {{ cat()!.height }}px</p>
+            </div>
+          </mat-expansion-panel>
+
+          @if (cat()!.breeds?.length) {
+            @for (breed of cat()!.breeds; track breed.id) {
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    Breed: {{ breed.name }}
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div class="detail-content">
+                  <p><strong>Origin:</strong> {{ breed.origin }}</p>
+                  <p><strong>Temperament:</strong> {{ breed.temperament }}</p>
+                  <p><strong>Life Span:</strong> {{ breed.life_span }} years</p>
+                  <p><strong>Weight (Imperial):</strong> {{ breed.weight.imperial }} lbs</p>
+                  <p><strong>Weight (Metric):</strong> {{ breed.weight.metric }} kg</p>
+                  @if (breed.wikipedia_url) {
+                    <p>
+                      <a [href]="breed.wikipedia_url" target="_blank" mat-button color="primary">
+                        Wikipedia
+                        <mat-icon>open_in_new</mat-icon>
+                      </a>
+                    </p>
+                  }
+                </div>
+              </mat-expansion-panel>
+            }
+          }
+        </mat-accordion>
+      </div>
+    }
+  </div>
+}

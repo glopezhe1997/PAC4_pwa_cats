@@ -1,0 +1,9 @@
+<div class="toolbar" style="display: flex; justify-content: flex-end; gap: 8px;">
+  <button mat-icon-button (click)="viewMode.set('cards')" [color]="viewMode() === 'cards' ? 'primary' : ''">
+    <mat-icon>view_module</mat-icon>
+  </button>
+  <button mat-icon-button (click)="viewMode.set('table')" [color]="viewMode() === 'table' ? 'primary' : ''">
+    <mat-icon>table_rows</mat-icon>
+  </button>
+</div>
+<app-cats-list [viewMode]="viewMode()"></app-cats-list>

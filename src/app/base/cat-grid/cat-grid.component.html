@@ -1,0 +1,32 @@
+<table mat-table [dataSource]="cats" class="mat-elevation-z8 fade-in-item">
+  <ng-container matColumnDef="image">
+    <th mat-header-cell *matHeaderCellDef>Imagen</th>
+    <td mat-cell *matCellDef="let cat">
+      <img [src]="cat.url" [alt]="cat.id" width="80" />
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef>ID</th>
+    <td mat-cell *matCellDef="let cat">{{cat.id}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="breed">
+    <th mat-header-cell *matHeaderCellDef>Raza</th>
+    <td mat-cell *matCellDef="let cat">
+      @if (cat.breeds?.length) {
+        @for (breed of cat.breeds; track breed.id) {
+          <span>{{ breed.name }}</span>
+        }
+      } @else {
+        <span>Sin raza</span>
+      }
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
+      (click)="onRowClick(row)" 
+      style="cursor:pointer;">
+  </tr>
+</table>

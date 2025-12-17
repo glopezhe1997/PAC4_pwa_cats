@@ -1,0 +1,15 @@
+@if(!cats() || cats().length === 0) {
+    <div class="spinner-div">
+        <mat-spinner></mat-spinner>
+    </div>
+}
+
+@if (viewMode === 'cards' && showContent()) {
+    <div class="cards-container">
+        @for (cat of cats(); track cat.id) {
+            <app-cat-card [cat]="cat" (selectCat)="navigateTo($event)"></app-cat-card>
+        }
+    </div>
+} @else if (viewMode === 'table' && showContent()) {
+    <app-cat-grid [cats]="cats()" (selectCat)="navigateTo($event)"></app-cat-grid>
+}

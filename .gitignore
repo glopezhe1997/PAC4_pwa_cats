@@ -1,0 +1,28 @@
+cat > .gitignore << 'EOF'
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.angular/
+out-tsc/
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Angular cache
+.angular/cache/
+EOF
